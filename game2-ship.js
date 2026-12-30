@@ -1,6 +1,6 @@
 /* =====================================================================
    GAME 2: LOAD THE SHIP
-   Same job, 3 ways: no instructions, with an SOP, with poka yoke.
+   Same job, 3 ways: no instructions, with instructions, with Poka Yoke (Mistake Proof).
    ===================================================================== */
 const RULES_SHIP = {
   primary:   { tiers: 2, seconds: [40, 45, 40] },
@@ -67,7 +67,7 @@ class GameShip extends Phaser.Scene {
       return makeDraggable(this, b, it => this.drop(it));
     });
     this.drawSop(n, keep);
-    banner(this, t('round', { n }) + ': ' + t('r2n' + n), t('r2d' + n), 2600);
+    banner(this, t('round', { n }) + ': ' + t('r2n' + n), t('r2d' + n), n === 3 ? 5000 : 2600);
   }
   drawSop(n, keep) {
     const x = 1650, y = 420; keep(panel(this, x, y, 500, 580, '#ffffff').setDepth(5));

@@ -87,6 +87,17 @@ const ART = {
   gear: [100, 100, P('M42 8h16l3 13 9 4 12-7 11 11-7 12 4 9 3 1v14l-3 1-4 9 7 12-11 11-12-7-9 4-3 9H42l-3-9-9-4-12 7L7 87l7-12-4-9-3-1V51l3-1 4-9-7-12 11-11 12 7 9-4z', '#fff') + K(50, 56, 14, SKY)]
 };
 
+/* Waste Hunter: one big picture for each child's place (444 x 194) */
+const cbox = (x, y, f) => R(x, y, 96, 40, f, 3) + P(`M${x + 24} ${y + 10}v20M${x + 48} ${y + 10}v20M${x + 72} ${y + 10}v20`);
+const ground = f => `<rect y="164" width="444" height="30" fill="${f}"/>` + P('M0 164h444');
+Object.assign(ART, {
+  i_list: [130, 130, R(20, 14, 90, 108, '#fff', 8) + R(44, 4, 42, 22, YEL, 6) + P('M34 50l7 7 12-14M66 50h30M34 78l7 7 12-14M66 78h30M34 104l7 7 12-14M66 104h30')],
+  lane1: [444, 194, `<rect width="444" height="194" fill="${SKY}"/><rect y="148" width="444" height="46" fill="${SEA}"/>` + cbox(122, 84, BLUE) + cbox(222, 84, YEL) + cbox(222, 44, GRN) + R(326, 52, 46, 74, '#fff', 4) + R(334, 62, 30, 16, '#7CC4E4', 3) + P('M50 124h346l-34 52H96q-34-14-46-52z', RED) + '<path d="M0 180q28-12 56 0t56 0 56 0 56 0 56 0 56 0 56 0 56 0" fill="none" stroke="#BFE8F5" stroke-width="5"/>'],
+  lane2: [444, 194, '<rect width="444" height="194" fill="#FFE9B0"/>' + ground('#C9D2D8') + cbox(20, 122, RED) + cbox(122, 122, BLUE) + cbox(224, 122, GRN) + cbox(326, 122, YEL) + cbox(70, 80, GRN) + cbox(172, 80, RED) + cbox(274, 80, BLUE) + cbox(172, 40, YEL)],
+  lane3: [444, 194, '<rect width="444" height="194" fill="#D3EEDD"/>' + ground('#C9D2D8') + P('M40 76L222 14l182 62v88H40z', '#9DB2C4') + R(82, 88, 280, 76, '#fff', 3) + P('M82 126h280M175 88v76M268 88v76') + box(108, 94, 34) + box(204, 94, 34, '#F0B777') + box(298, 94, 34) + box(108, 134, 34, '#F0B777') + box(204, 134, 34) + box(298, 134, 34, '#F0B777')],
+  lane4: [444, 194, '<rect width="444" height="194" fill="#FFD9CF"/>' + ground('#8796A3') + G(98, 48, 1.55, truck(0, 0, GRN, RED)) + R(28, 74, 22, 90, STEEL, 3) + '<path d="M50 84h64" stroke="#fff" stroke-width="0"/>' + P('M364 178h40M20 180h40')]
+});
+
 /* Big pictures for Mistake-Proof It: [problem, fixed] */
 const door = (x, y, w, h, f) => R(x, y, w, h, f, 4);
 const SCENES = {

@@ -6,7 +6,7 @@ const HOW = {   // pictures for "How to play"
   1: [['ok_team'], ['j_banana', 't_hammer'], ['dirt1', 'star']],
   2: [['ok_truck'], ['i_mop'], ['i_lock']],
   3: [['i_eye'], ['ok_team'], ['i_lock']],
-  4: [['ok_team'], ['w_waiting'], ['ok_carry']]
+  4: [['lane1', 'lane2', 'lane3', 'lane4'], ['w_waiting'], ['ok_carry']]
 };
 const goFull = scene => { try { scene.scale.isFullscreen ? scene.scale.stopFullscreen() : scene.scale.startFullscreen(); } catch (e) { /* some TVs do not allow it */ } };
 
@@ -107,8 +107,9 @@ class HowTo extends Phaser.Scene {
         const two = all.length > 6, px = two ? x - 226 + (n % 2) * 276 : x - 150, py = 262 + (two ? Math.floor(n / 2) * 102 : n * 84), k = two ? 0.36 : 0.4;
         this.add.image(px, py, 'w_' + w).setScale(k); label(this, px + (two ? 50 : 70), py, t('w_' + w), two ? 22 : 28, { ox: 0, align: 'left', wrap: two ? 162 : 310 });
       });
-      else if (g === 2 && k === 'b') ['?', 'SOP'].forEach((s, n) => { panel(this, x - 160 + n * 160, 380, 146, 180, SKY); label(this, x - 160 + n * 160, 380, s, n ? 48 : 90, { head: true }); if (!n) { panel(this, x + 160, 380, 146, 180, SKY); this.add.image(x + 160, 380, 'i_lock').setScale(0.85); } });
+      else if (g === 2 && k === 'b') ['?', ''].forEach((s, n) => { panel(this, x - 160 + n * 160, 380, 146, 180, SKY); label(this, x - 160 + n * 160, 380, s, n ? 48 : 90, { head: true }); if (!n) { panel(this, x + 160, 380, 146, 180, SKY); this.add.image(x + 160, 380, 'i_lock').setScale(0.85); } else this.add.image(x, 380, 'i_list').setScale(0.95); });
       else if (g === 2 && k === 'c') [[0.9, RED], [0.5, YEL], [0.12, GRN]].forEach((b, n) => this.add.rectangle(x - 130 + n * 130, 490, 90, 230 * b[0], num(b[1])).setOrigin(0.5, 1).setStrokeStyle(6, num(INK)));
+      else if (g === 4 && k === 'a') pics.forEach((p, n) => this.add.image(x - 132 + (n % 2) * 264, 300 + Math.floor(n / 2) * 150, p).setScale(0.56));
       else pics.forEach((p, n) => this.add.image(x + (n - (pics.length - 1) / 2) * 220, 380, p).setScale(pics.length > 1 ? 1.3 : 1.6));
       label(this, x, g === 4 && k === 'b' ? 735 : 670, (i + 1) + '. ' + t('h' + g + k), g === 4 && k === 'b' ? 32 : 40, { wrap: 500 });
     });

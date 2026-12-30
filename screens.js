@@ -204,6 +204,7 @@ class TvTest extends Phaser.Scene {
     this.most = 0; this.fpsLow = 60; this.webgl = this.sys.game.renderer.type === Phaser.WEBGL;
     this.vals = ['testNow', 'testMax', 'testSpeed', 'testGfx'].map((k, i) => { const x = 400 + i * 373; label(this, x, 230, t(k), 28, { wrap: 330 }); return label(this, x, 320, '', 72, { head: true }); });
     this.vals[3].setText(this.webgl ? 'WebGL' : 'Canvas'); this.msg = label(this, W / 2, 410, '', 34, { head: true, color: BLUE, max: 1400 });
+    label(this, W / 2, 500, t('testOwn', { n: OWN_PICTURES.length }), 40, { head: true, color: '#ffffff', outline: 10 });
     this.rings = Array.from({ length: 10 }, (_, i) => this.add.circle(0, 0, 80, num([RED, BLUE, YEL, GRN][i % 4]), 0.75).setStrokeStyle(8, 0xffffff).setVisible(false));
     button(this, 230, 1000, 340, 110, t('back'), '#ffffff', () => this.scene.start('Coach'));
   }

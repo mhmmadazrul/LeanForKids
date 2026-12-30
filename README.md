@@ -50,7 +50,8 @@ To see all scores on a phone, open your link with `/scores.html` at the end.
 | Any words, English or Malay | `text.js` |
 | Problems and answers in Mistake-Proof It | `text.js`, at the bottom |
 | Time, points and difficulty | the `RULES_` and `POINTS_` lines at the top of each `game` file |
-| Pictures | `art.js` |
+| Pictures | put your own PNG files in the `images` folder (see `images/README.md`) |
+| The built-in drawings | `art.js` |
 | Buttons, sounds, score saving | `common.js` |
 | Home, team name, results, coordinator menu | `screens.js` |
 

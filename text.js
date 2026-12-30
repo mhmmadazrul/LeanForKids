@@ -60,7 +60,7 @@ const TEXT = {
     clear: 'Clear scores for this game', clearAgain: 'Tap again to clear all', cleared: 'Scores cleared', remove: 'Remove', rename: 'Rename', sure: 'Sure?',
     syncOff: 'Supabase is not set. Scores are saved on this TV only.', syncOk: 'All scores are saved online.', syncWait: '{n} changes waiting to upload. They are safe on this TV.',
     testTouch: 'Put all your fingers on the screen', testNow: 'Touching now', testMax: 'Most at once', testSpeed: 'Speed (frames per second)', testGfx: 'Graphics',
-    testGood: 'This screen is ready for 4 players.', testMore: 'We need at least 4 touches at once.', testSlow: 'This browser is slow. Try a laptop.', testCanvas: 'Basic graphics only. Try a laptop.'
+    testOwn: 'Your own pictures in use: {n}', testGood: 'This screen is ready for 4 players.', testMore: 'We need at least 4 touches at once.', testSlow: 'This browser is slow. Try a laptop.', testCanvas: 'Basic graphics only. Try a laptop.'
   },
 
   ms: {
@@ -114,7 +114,7 @@ const TEXT = {
     clear: 'Padam markah permainan ini', clearAgain: 'Sentuh sekali lagi untuk padam', cleared: 'Markah dipadam', remove: 'Buang', rename: 'Tukar nama', sure: 'Pasti?',
     syncOff: 'Supabase belum ditetapkan. Markah disimpan di TV ini sahaja.', syncOk: 'Semua markah telah disimpan dalam talian.', syncWait: '{n} perubahan menunggu dimuat naik. Ia selamat di TV ini.',
     testTouch: 'Letak semua jari anda pada skrin', testNow: 'Sentuhan sekarang', testMax: 'Paling banyak serentak', testSpeed: 'Kelajuan (bingkai sesaat)', testGfx: 'Grafik',
-    testGood: 'Skrin ini sedia untuk 4 pemain.', testMore: 'Kita perlukan sekurang-kurangnya 4 sentuhan serentak.', testSlow: 'Pelayar ini perlahan. Cuba komputer riba.', testCanvas: 'Grafik asas sahaja. Cuba komputer riba.'
+    testOwn: 'Gambar anda yang digunakan: {n}', testGood: 'Skrin ini sedia untuk 4 pemain.', testMore: 'Kita perlukan sekurang-kurangnya 4 sentuhan serentak.', testSlow: 'Pelayar ini perlahan. Cuba komputer riba.', testCanvas: 'Grafik asas sahaja. Cuba komputer riba.'
   }
 };
 

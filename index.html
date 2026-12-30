@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<title>Lean for Kids</title>
+<style>
+@font-face{font-family:"Lilita One";src:url(fonts/lilita-one-latin-400-normal.woff2) format("woff2")}
+@font-face{font-family:Lexend;font-weight:500;src:url(fonts/lexend-latin-500-normal.woff2) format("woff2")}
+@font-face{font-family:Lexend;font-weight:700;src:url(fonts/lexend-latin-700-normal.woff2) format("woff2")}
+html,body{margin:0;height:100%;overflow:hidden;background:#12263A;touch-action:none;-webkit-user-select:none;user-select:none;overscroll-behavior:none}
+#game{width:100%;height:100%}
+#loading{position:fixed;top:0;left:0;right:0;bottom:0;display:flex;align-items:center;justify-content:center;text-align:center;padding:40px;color:#fff;font:700 32px Lexend,Arial,sans-serif}
+</style>
+</head>
+<body>
+<div id="loading">Loading Lean for Kids...</div>
+<div id="game"></div>
+<script>
+/* If this browser is too old, say so clearly. */
+window.onerror = function () {
+  var box = document.getElementById('loading');
+  if (box) box.innerHTML = 'This browser cannot run the games.<br>Connect a laptop to the TV and open this page in Chrome or Edge.';
+};
+</script>
+<script src="phaser.min.js"></script>
+<script src="config.js"></script>
+<script src="text.js"></script>
+<script src="art.js"></script>
+<script src="common.js"></script>
+<script src="game1-5s.js"></script>
+<script src="game2-ship.js"></script>
+<script src="game3-mistake.js"></script>
+<script src="game4-waste.js"></script>
+<script src="screens.js"></script>
+<script src="main.js"></script>
+</body>
+</html>

@@ -15,10 +15,18 @@ class Boot extends Phaser.Scene {
   constructor() { super('Boot'); }
   create() {
     const fonts = document.fonts ? Promise.all(['40px "Lilita One"', '500 40px Lexend', '700 40px Lexend'].map(f => document.fonts.load(f))).catch(() => 0) : Promise.resolve();
-    // Use your own picture from the images folder if there is one. If not, use the drawing in art.js.
+    // Names in images/list.js use your own picture. Everything else uses the drawing in art.js.
+    // Slow internet: wait for each picture, and try again once, before using the drawing.
+    const note = document.getElementById('loading');
+    let ready = 0;
+    const own = key => {
+      if (PICTURES.indexOf(key) < 0) return Promise.reject();
+      const url = 'images/' + key + '.png';
+      return loadPicture(url, 60000).catch(() => loadPicture(url + '?again', 60000)).then(img => { ready++; if (note) note.textContent = 'Loading pictures: ' + ready + ' of ' + PICTURES.length; return img; });
+    };
     const pictures = Object.keys(ART).map(key => {
       const w = ART[key][0], h = ART[key][1];
-      return loadPicture('images/' + key + '.png', 8000).then(img => {
+      return own(key).then(img => {
         makeTexture(this, key, w, h, c => {              // any size works: it is fitted to the space the game needs
           const fill = key.indexOf('bg') === 0, k = (fill ? Math.max : Math.min)(w / img.width, h / img.height);
           c.imageSmoothingEnabled = true; c.imageSmoothingQuality = 'high';
@@ -28,14 +36,15 @@ class Boot extends Phaser.Scene {
       }).catch(() => loadPicture('data:image/svg+xml;charset=utf-8,' + encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" width="${w}" height="${h}" viewBox="0 0 ${w} ${h}">${ART[key][2]}</svg>`), 20000)
         .then(img => { this.textures.addImage(key, img); })).catch(() => console.error('Picture failed: ' + key));
     });
-    Promise.all(pictures.concat(Promise.race([fonts, new Promise(r => setTimeout(r, 4000))]))).then(() => {
+    Promise.all(pictures.concat(Promise.race([fonts, new Promise(r => setTimeout(r, 20000))]))).then(() => {
       // dark outline version of every tool, for the 5S shadow board
       TOOLS.forEach(k => makeTexture(this, k + '_shadow', 160, 160, c => {
         c.drawImage(this.textures.get(k).getSourceImage(), 0, 0); c.globalCompositeOperation = 'source-in'; c.fillStyle = '#7C98A8'; c.fillRect(0, 0, 160, 160);
       }));
       const loading = document.getElementById('loading'); if (loading) loading.remove();
       Scores.sync(); this.scene.start('Home');
-      // keep your pictures on the TV too, so they still show without internet
+      // now that the game is showing, save a copy of everything on the TV for when there is no internet
+      if ('serviceWorker' in navigator && location.protocol.indexOf('http') === 0) navigator.serviceWorker.register('sw.js').catch(() => 0);
       if (OWN_PICTURES.length && window.caches && navigator.onLine) caches.open('lean-for-kids').then(c => c.addAll(OWN_PICTURES)).catch(() => 0);
     });
   }
@@ -48,4 +57,3 @@ window.GAME = new Phaser.Game({
   disableContextMenu: true, banner: false,
   scene: [Boot, Home, Team, HowTo, Game5S, GameShip, GamePoka, GameWaste, Result, Board, Pin, Coach, Manage, TvTest]
 });
-if ('serviceWorker' in navigator && location.protocol.indexOf('http') === 0) navigator.serviceWorker.register('sw.js').catch(() => 0);

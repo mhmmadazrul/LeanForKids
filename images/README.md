@@ -1,6 +1,6 @@
 # Your own pictures
 
-Put PNG files in this folder. The game uses your picture if the file name matches, and keeps its own drawing if it does not.
+Put PNG files in this folder, and add each name to `list.js` (without `.png`). The game then uses your picture instead of the coded drawing.
 
 - Names must match exactly, including small and capital letters: `t_hammer.png` works, `T_Hammer.PNG` does not.
 - Use a transparent background, except for `bgShop.png`.
